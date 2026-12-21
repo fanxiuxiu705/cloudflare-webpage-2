@@ -1,0 +1,17 @@
+{
+  "projectTypes": [
+    { "value": "website", "label": "网站建设" },
+    { "value": "miniprogram", "label": "小程序与公众号" },
+    { "value": "app", "label": "APP开发" },
+    { "value": "software", "label": "软件定制" },
+    { "value": "ai", "label": "AI应用落地" },
+    { "value": "seo", "label": "SEO与运营" },
+    { "value": "other", "label": "其他" }
+  ],
+  "phone": "18721647041",
+  "phoneDisplay": "187-2164-7041",
+  "phoneNote": "可直接致电沟通项目需求。",
+  "qrImage": "/images/wechat-qr.jpg",
+  "area": "山西临汾及全国",
+  "studio": "序光数字是面向企业数字化建设与 AI 应用落地的技术服务工作室，提供网站建设、小程序、APP、软件定制、SEO 与 AI 应用接入。"
+}

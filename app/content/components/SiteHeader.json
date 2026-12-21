@@ -1,0 +1,30 @@
+{
+  "brandName": "序光数字",
+  "brandNameEn": "SEQUENCE DIGITAL",
+  "brandInitial": "序",
+  "brandHomeLabel": "序光数字，返回首页",
+  "navigationLabel": "主导航",
+  "menuOpen": "打开菜单",
+  "menuClose": "关闭菜单",
+  "contactAction": "联系电话 187-2164-7041",
+  "contactLink": "tel:18721647041",
+  "navigation": [
+    { "label": "首页", "to": "/" },
+    {
+      "label": "服务项目",
+      "to": "/services/website/",
+      "children": [
+        { "label": "网站建设", "to": "/services/website/" },
+        { "label": "小程序与公众号", "to": "/services/miniprogram/" },
+        { "label": "APP与软件开发", "to": "/services/app/" },
+        { "label": "AI应用落地", "to": "/services/ai-solutions/" },
+        { "label": "SEO与数字化运营", "to": "/services/seo/" }
+      ]
+    },
+    { "label": "案例展示", "to": "/cases/" },
+    { "label": "AI应用", "to": "/services/ai-solutions/" },
+    { "label": "资讯中心", "to": "/insights/" },
+    { "label": "关于我们", "to": "/about/" },
+    { "label": "联系我们", "to": "/contact/" }
+  ]
+}

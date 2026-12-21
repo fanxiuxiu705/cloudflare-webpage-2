@@ -1,0 +1,32 @@
+{
+  "brandName": "序光数字",
+  "brandNameEn": "SEQUENCE DIGITAL",
+  "brandInitial": "序",
+  "brandDescription": "企业数字化建设与 AI 应用服务工作室。让技术落地，让创意产生价值。",
+  "area": "服务区域：山西临汾及全国",
+  "contactLabel": "联系我们",
+  "contactLink": "/contact/",
+  "copyrightPrefix": "版权所有。",
+  "groups": [
+    {
+      "title": "服务",
+      "links": [
+        { "label": "网站建设", "to": "/services/website/" },
+        { "label": "小程序与公众号", "to": "/services/miniprogram/" },
+        { "label": "APP开发", "to": "/services/app/" },
+        { "label": "软件定制", "to": "/services/software/" },
+        { "label": "AI应用落地", "to": "/services/ai-solutions/" },
+        { "label": "SEO优化", "to": "/services/seo/" }
+      ]
+    },
+    {
+      "title": "了解",
+      "links": [
+        { "label": "案例展示", "to": "/cases/" },
+        { "label": "资讯中心", "to": "/insights/" },
+        { "label": "关于我们", "to": "/about/" },
+        { "label": "联系我们", "to": "/contact/" }
+      ]
+    }
+  ]
+}
