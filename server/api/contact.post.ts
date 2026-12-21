@@ -84,6 +84,7 @@ export default defineEventHandler(async (event) => {
 
       const response = await $fetch<{ errcode?: number; errmsg?: string }>(target, {
         method: 'POST',
+        timeout: 10000,
         body: {
           msgtype: 'markdown',
           markdown: { title: '官网新线索', text: lines }
@@ -102,33 +103,7 @@ export default defineEventHandler(async (event) => {
     return { ok: true, message: '提交成功，我们会尽快联系您。' }
   }
 
-  // 优先级 2：无 webhook 时写入 Cloudflare KV 持久保存，避免需求丢失
-  interface KvLike {
-    put(key: string, value: string): Promise<void>
-  }
-  const kv = (event.context.cloudflare?.env as { LEADS_KV?: KvLike } | undefined)?.LEADS_KV
-  if (kv) {
-    try {
-      const lead = {
-        ...result.value,
-        source: 'xuguang-digital-site',
-        receivedAt: new Date().toISOString()
-      }
-      await kv.put(
-        `lead:${Date.now()}:${Math.random().toString(36).slice(2, 8)}`,
-        JSON.stringify(lead)
-      )
-      return { ok: true, message: '提交成功，我们会尽快联系您。' }
-    } catch {
-      throw createError({
-        statusCode: 502,
-        statusMessage: 'Bad Gateway',
-        data: { message: '记录通道暂时不可用，请改用电话或微信联系。' }
-      })
-    }
-  }
-
-  // 优先级 3：本地开发环境仅打印日志
+  // 本地开发环境未配置 webhook 时仅打印日志
   if (import.meta.dev) {
     console.info('[contact]', result.value)
     return { ok: true, message: '开发环境已记录需求（尚未配置正式通知通道）。' }
