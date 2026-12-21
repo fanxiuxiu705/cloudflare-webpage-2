@@ -16,14 +16,9 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()]
   },
-  // Cloudflare Pages 部署：在 Pages 构建环境中设置 NITRO_PRESET=cloudflare-pages（注意是连字符，
-  // Nitro 2.14 下传 cloudflare_pages 会被静默回退为 node-server）。本地未设置时保持 node-server。
+  // EdgeOne Pages 承载 Nuxt SSR 与 server/api 路由。
+  // 不指定 Cloudflare 专用 preset，交由 EdgeOne 的 Nuxt 构建适配处理。
   nitro: {
-    preset: process.env.NITRO_PRESET || 'cloudflare_module',
-    cloudflare: {
-      deployConfig: true,
-      nodeCompat: true
-    },
     prerender: {
       // sitemap.xml / robots.txt / llms.txt 不预渲染：运行时按请求域名动态生成，
       // 自动适配 pages.dev 或正式域名
